@@ -404,6 +404,24 @@ table.rank img{width:40px;height:40px;vertical-align:middle;border-radius:10px;m
   .char img{width:56px;height:56px} .char .cn{font-size:15px;margin:2px 0}
   .opts{gap:8px;margin-bottom:6px;font-size:13px} .seg button{padding:4px 8px;font-size:12.5px}
 }
+@media (max-width:600px){ /* スマホ縦のタイトル：キャラは2列×2段、設定は「見出し｜ボタン」を1行ずつ */
+  .chars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+  .char{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-areas:"img cn" "seg seg" "nm nm";align-items:center;column-gap:8px;
+    width:auto;min-width:0;padding:6px 8px 8px;border-width:3px;border-radius:18px;box-shadow:0 4px 0 var(--pc)}
+  .char img{grid-area:img;width:52px;height:52px;max-width:none;border-radius:12px;margin:0}
+  .char .cn{grid-area:cn;font-size:19px;margin:0;text-align:left}
+  .char .seg{grid-area:seg;display:flex;width:100%;margin-top:6px}
+  .char .seg button{flex:1 1 0;min-width:0;padding:6px 0;font-size:13px}
+  .char .pname{grid-area:nm;font-size:13px;padding:5px 4px;margin-top:6px}
+  .opts{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:8px 10px;margin-bottom:12px}
+  .opts>span{text-align:right}
+  .opts{grid-template-columns:auto minmax(0,auto)}
+  .opts>.seg{justify-self:start;max-width:100%}
+  #maps button{white-space:normal;word-break:keep-all;padding:5px 6px;font-size:13px;line-height:1.25}
+  #regions{display:grid;grid-template-columns:repeat(3,1fr)}
+  #regions button:nth-child(3n+1){border-left:0}
+  #regions button:nth-child(n+4){border-top:2px solid var(--ink)}
+}
 </style>
 </head>
 <body>
